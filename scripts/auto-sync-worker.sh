@@ -29,7 +29,7 @@ while true; do
     git add -A
     if ! git diff --cached --quiet; then
       git commit -m "Auto sync $(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"$LOG_FILE" 2>&1 || true
-      git push "$REMOTE" "$BRANCH" >>"$LOG_FILE" 2>&1 || true
+      env GIT_TERMINAL_PROMPT=0 git push "$REMOTE" "$BRANCH" >>"$LOG_FILE" 2>&1 || true
     fi
   fi
   sleep "$INTERVAL"
